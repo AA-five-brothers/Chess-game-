@@ -1,0 +1,168 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated player profile, ratings, presence, region, and stats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "eloRating": { "type": "integer" },
+        "puzzleRating": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "losses": { "type": "integer" },
+        "draws": { "type": "integer" },
+        "coins": { "type": "integer" },
+        "region": { "type": "string" },
+        "onlineStatus": { "type": "string", "enum": ["online", "playing", "offline"] },
+        "avatarId": { "type": "string" },
+        "frameId": { "type": "string" },
+        "blockedUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "eloRating", "puzzleRating", "wins", "losses", "draws", "coins", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public global and regional ranking entry without PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "eloRating": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "losses": { "type": "integer" },
+        "draws": { "type": "integer" },
+        "region": { "type": "string" },
+        "avatarId": { "type": "string" },
+        "frameId": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "eloRating", "wins", "losses", "draws", "updatedAt"]
+    },
+    "FriendEntry": {
+      "title": "FriendEntry",
+      "description": "Player friend connection with live status.",
+      "type": "object",
+      "properties": {
+        "friendUid": { "type": "string" },
+        "friendName": { "type": "string" },
+        "friendElo": { "type": "integer" },
+        "status": { "type": "string", "enum": ["accepted", "pending"] },
+        "onlineStatus": { "type": "string", "enum": ["online", "playing", "offline"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["friendUid", "friendName", "friendElo", "status", "createdAt", "updatedAt"]
+    },
+    "OnlineRoom": {
+      "title": "OnlineRoom",
+      "description": "Real-time multiplayer chess room, spectate state, fair-play status, and rematch link.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string" },
+        "hostUid": { "type": "string" },
+        "hostName": { "type": "string" },
+        "guestUid": { "type": "string" },
+        "guestName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "privateRoom": { "type": "boolean" },
+        "allowSpectators": { "type": "boolean" },
+        "timeControl": { "type": "string" },
+        "whiteTimeMs": { "type": "integer" },
+        "blackTimeMs": { "type": "integer" },
+        "fen": { "type": "string" },
+        "turn": { "type": "string", "enum": ["WHITE", "BLACK"] },
+        "lastMoveUci": { "type": "string" },
+        "movesSan": { "type": "array" },
+        "status": { "type": "string", "enum": ["waiting", "active", "finished"] },
+        "winnerUid": { "type": "string" },
+        "resultReason": { "type": "string" },
+        "rematchRequestedBy": { "type": "string" },
+        "rematchRoomId": { "type": "string" },
+        "fairPlayStatus": { "type": "string", "enum": ["clean", "review"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomCode", "hostUid", "hostName", "guestUid", "guestName", "memberUids", "privateRoom", "timeControl", "whiteTimeMs", "blackTimeMs", "fen", "turn", "lastMoveUci", "movesSan", "status", "winnerUid", "resultReason", "createdAt", "updatedAt"]
+    },
+    "OnlineTournament": {
+      "title": "OnlineTournament",
+      "description": "Online chess tournament, weekly championship, or monthly league.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "timeControl": { "type": "string" },
+        "creatorUid": { "type": "string" },
+        "openForJoin": { "type": "boolean" },
+        "participantCount": { "type": "integer" },
+        "prizeCoins": { "type": "integer" },
+        "status": { "type": "string", "enum": ["open", "active", "completed"] },
+        "category": { "type": "string", "enum": ["LIVE", "WEEKLY", "MONTHLY"] },
+        "leagueTier": { "type": "string" },
+        "seasonName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "timeControl", "creatorUid", "openForJoin", "participantCount", "prizeCoins", "status", "createdAt", "updatedAt"]
+    },
+    "TournamentParticipant": {
+      "title": "TournamentParticipant",
+      "description": "Player entry inside an online tournament or league.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "eloRating": { "type": "integer" },
+        "score": { "type": "integer" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "eloRating", "score", "joinedAt"]
+    },
+    "PlayerReport": {
+      "title": "PlayerReport",
+      "description": "Fair-play and safety report submitted by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string" },
+        "reportedUid": { "type": "string" },
+        "roomId": { "type": "string" },
+        "reason": { "type": "string", "enum": ["stalling", "cheating", "abuse", "other"] },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "reportedUid", "roomId", "reason", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and chess stats."
+    },
+    "/users/{userId}/friends/{friendId}": {
+      "schema": { "$ref": "#/entities/FriendEntry" },
+      "description": "User friend list."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Global and regional chess ELO leaderboard."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/OnlineRoom" },
+      "description": "Online multiplayer rooms with spectator & rematch support."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/OnlineTournament" },
+      "description": "Live tournaments, weekly championships, and monthly leagues."
+    },
+    "/tournaments/{tournamentId}/participants/{participantId}": {
+      "schema": { "$ref": "#/entities/TournamentParticipant" },
+      "description": "Tournament participants."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/PlayerReport" },
+      "description": "Fair-play and player safety reports."
+    }
+  }
+}

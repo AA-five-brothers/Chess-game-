@@ -1,0 +1,6 @@
+{
+  "name": "Game of Chess",
+  "description": "Game of Chess – Chess Master by Anant Gupta. Complete offline & online chess app with 6-level AI, local 2-player, online multiplayer rooms, tactical puzzles, interactive tutorials, PGN/FEN, and English & Hindi support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
